@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mica Rattan Bags - Unique, Limited Indonesian Craftsmanship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="logo"><a href="#home">MICA</a></h1> <nav id="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Collection</a></li>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button id="cart-btn" class="cart-icon" aria-label="Shopping Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cart-count">0</span>
+            </button>
+            <button id="mobile-menu-btn" class="menu-icon" aria-label="Toggle Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cart-items">
+                <p>Your cart is empty.</p>
+            </div>
+            <div class="cart-total">Total: <span id="cart-total-price">$0.00</span></div>
+            <button class="checkout-btn" disabled>Checkout (WIP)</button>
+        </div>
+    </div>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-image-wrapper">
+                    <img src="images/banner.jpg" alt="Featured Rattan Sling Bag" class="hero-image"> 
+                </div>
+                <div class="hero-text">
+                    <h2>The Art of Weave. <span class="accent-text">The Spirit of Indonesia.</span></h2>
+                    <p class="persuasive-text">Discover our limited collection of handcrafted rattan sling bags. **Each piece is unique, reflecting authentic Indonesian craftsmanship, perfectly tailored for the modern, conscious European and American style.** Elevate your look with a touch of exotic elegance.</p>
+                    <a href="#products" class="btn primary-btn">Shop The Limited Collection</a>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="products" class="product-grid container">
+            <h2 class="section-title">Our Unique Collection</h2>
+            <p class="section-subtitle">Own a piece of wearable art. Limited stock, timeless design.</p>
+            
+            <div class="products-container" id="products-container">
+                <div class="product-card" data-id="1" data-name="The Bali Rattan Crossbody" data-price="99.00">
+                    <img src="images/bag1.jpg" alt="The 'Bali' Round Sling" class="product-image">
+                    <h3 class="product-name">The Bali Rattan Crossbody</h3>
+                    <p class="product-price">$99.00</p>
+                    <p class="product-description">The iconic round rattan bag from Bali. Hand-woven with love. Compact yet spacious, perfect for daily adventures. **Globally Conscious. Limited Edition.**</p>
+                    <button class="btn add-to-cart-btn" data-id="1">Add to Cart</button>
+                    <a href="https://wa.me/6283194686230?text=Hello%20Mica%2C%20I'm%20interested%20in%20buying%20The%20Bali%20Rattan%20Crossbody%20(%2499.00).%20Please%20send%20payment%20details." class="btn buy-now-btn mobile-only"><i class="fab fa-whatsapp"></i> Buy Now (WhatsApp)</a>
+                </div>
+
+                <div class="product-card" data-id="2" data-name="The Lombok Weave Sling" data-price="119.00">
+                    <img src="images/bag2.jpg" alt="The 'Lombok' Oval Sling" class="product-image">
+                    <h3 class="product-name">The Lombok Weave Sling</h3>
+                    <p class="product-price">$119.00</p>
+                    <p class="product-description">A sophisticated oval silhouette with a distinctive geometric weave. A statement piece of heritage and high fashion. **Exclusivity Guaranteed.**</p>
+                    <button class="btn add-to-cart-btn" data-id="2">Add to Cart</button>
+                    <a href="https://wa.me/6283194686230?text=Hello%20Mica%2C%20I'm%20interested%20in%20buying%20The%20Lombok%20Weave%20Sling%20(%24119.00).%20Please%20send%20payment%20details." class="btn buy-now-btn mobile-only"><i class="fab fa-whatsapp"></i> Buy Now (WhatsApp)</a>
+                </div>
+
+                <div class="product-card" data-id="3" data-name="The Java Messenger" data-price="135.00">
+                    <img src="images/bag3.jpg" alt="The 'Java' Messenger" class="product-image">
+                    <h3 class="product-name">The Java Messenger</h3>
+                    <p class="product-price">$135.00</p>
+                    <p class="product-description">A structured, timeless messenger style. Crafted for the conscious professional who values sustainability and unique style. **Artisan-Made Quality.**</p>
+                    <button class="btn add-to-cart-btn" data-id="3">Add to Cart</button>
+                    <a href="https://wa.me/6283194686230?text=Hello%20Mica%2C%20I'm%20interested%20in%20buying%20The%20Java%20Messenger%20(%24135.00).%20Please%20send%20payment%20details." class="btn buy-now-btn mobile-only"><i class="fab fa-whatsapp"></i> Buy Now (WhatsApp)</a>
+                </div>
+
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="about" class="about-section container">
+            <h2 class="section-title">Crafted with Heritage, Designed for Today</h2>
+            <div class="about-content">
+                <img src="images/artisan.jpg" alt="Indonesian Artisan Weaving Rattan" class="about-image"> 
+                <div class="about-text">
+                    <p>Mica is more than just a brand; it's a bridge between the skilled hands of Indonesian artisans and the discerning fashion lovers of the world. Our limited-run sling bags are meticulously **hand-woven from sustainable, premium Indonesian rattan**, taking days to complete.</p>
+                    <p>**We reject fast fashion.** Each stitch and weave tells a story of tradition, sustainability, and unparalleled quality. When you purchase a Mica bag, you're not just buying an accessory—you're supporting a community and owning a unique, numbered piece of cultural art.</p>
+                    <p>**Wear the story. Embrace the rarity.**</p>
+                </div>
+            </div>
+        </section>
+        
+        <hr>
+
+        <section id="reviews" class="reviews-section container">
+            <h2 class="section-title">What Our Global Customers Say</h2>
+            <div class="reviews-container">
+                
+                <div class="review-card">
+                    <p class="review-text">"I'm obsessed! The quality is outstanding, and the unique design gets me compliments everywhere—from Paris cafés to New York galleries. Knowing it’s handmade makes it even more special."</p>
+                    <p class="review-author">**— Sarah K., London, UK** <span class="rating">★★★★★</span></p>
+                </div>
+                
+                <div class="review-card">
+                    <p class="review-text">"The perfect blend of bohemian and chic. It arrived quickly and the craftsmanship is superb. A true investment piece that stands out from all the generic luxury brands."</p>
+                    <p class="review-author">**— Emily R., California, USA** <span class="rating">★★★★★</span></p>
+                </div>
+
+                <div class="review-card">
+                    <p class="review-text">"Limited stock means I own something truly unique. The rattan is sturdy, and the leather strap is high quality. Highly recommend for conscious consumers!"</p>
+                    <p class="review-author">**— Klaus H., Berlin, Germany** <span class="rating">★★★★★</span></p>
+                </div>
+                
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="contact" class="contact-section container">
+            <h2 class="section-title">Connect with Our Team</h2>
+            <p class="section-subtitle">Have questions about an order or our limited editions? We're here to help.</p>
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> Email: <a href="mailto:hello@micarattan.com">hello@micarattan.com</a></p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/6283194686230" target="_blank">+62 831 9468 6230</a></p>
+                <p><i class="fas fa-map-marker-alt"></i> Studio: Jakarta, Indonesia (Shipping Globally)</p>
+            </div>
+
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="btn primary-btn">Send Message</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>MICA</h3>
+                <p>Curated Indonesian Rattan Bags.</p>
+                <p>© 2025 Mica Shop. All rights reserved.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Legal & Info</h4>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#shipping">Shipping & Returns</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="social-media">
+                <h4>Follow Our Journey</h4>
+                <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

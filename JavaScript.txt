@@ -1,0 +1,153 @@
+// ====================================
+// 1. MANAJEMEN KERANJANG BELANJA
+// ====================================
+
+// Variabel global untuk menyimpan item keranjang
+let cart = [];
+const cartCountEl = document.getElementById('cart-count');
+const cartItemsEl = document.getElementById('cart-items');
+const cartTotalEl = document.getElementById('cart-total-price');
+const checkoutBtn = document.querySelector('.checkout-btn');
+
+// Fungsi untuk memperbarui tampilan keranjang
+function updateCartDisplay() {
+    // Hitung jumlah total item
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCountEl.textContent = totalItems;
+
+    // Hitung total harga
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    cartTotalEl.textContent = `$${totalPrice.toFixed(2)}`;
+
+    // Render ulang daftar item di modal
+    if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p>Your cart is empty.</p>';
+        checkoutBtn.disabled = true;
+    } else {
+        cartItemsEl.innerHTML = '';
+        cart.forEach(item => {
+            const itemEl = document.createElement('div');
+            itemEl.classList.add('cart-item');
+            itemEl.innerHTML = `
+                <div class="item-details">
+                    <p>${item.name} (x${item.quantity})</p>
+                    <p><strong>$${(item.price * item.quantity).toFixed(2)}</strong></p>
+                </div>
+                <button class="remove-item-btn" data-id="${item.id}">Remove</button>
+            `;
+            cartItemsEl.appendChild(itemEl);
+        });
+        checkoutBtn.disabled = false;
+    }
+
+    // Tambahkan event listener untuk tombol 'Remove' yang baru dibuat
+    document.querySelectorAll('.remove-item-btn').forEach(button => {
+        button.addEventListener('click', removeFromCart);
+    });
+}
+
+// Fungsi untuk menambahkan produk ke keranjang
+function addToCart(event) {
+    const button = event.target;
+    const productId = button.dataset.id;
+    
+    // Ambil detail produk dari elemen HTML terdekat
+    const productCard = button.closest('.product-card');
+    const productName = productCard.dataset.name;
+    const productPrice = parseFloat(productCard.dataset.price);
+
+    // Cari apakah produk sudah ada di keranjang
+    const existingItem = cart.find(item => item.id === productId);
+
+    if (existingItem) {
+        // Jika sudah ada, tambahkan kuantitas
+        existingItem.quantity += 1;
+    } else {
+        // Jika belum ada, tambahkan item baru
+        cart.push({
+            id: productId,
+            name: productName,
+            price: productPrice,
+            quantity: 1
+        });
+    }
+
+    alert(`"${productName}" added to cart!`);
+    updateCartDisplay();
+}
+
+// Fungsi untuk menghapus item dari keranjang
+function removeFromCart(event) {
+    const productId = event.target.dataset.id;
+    
+    // Cari index item
+    const itemIndex = cart.findIndex(item => item.id === productId);
+
+    if (itemIndex > -1) {
+        // Kurangi kuantitas
+        cart[itemIndex].quantity -= 1;
+
+        // Jika kuantitas menjadi 0, hapus item sepenuhnya dari array
+        if (cart[itemIndex].quantity === 0) {
+            cart.splice(itemIndex, 1);
+        }
+    }
+    
+    updateCartDisplay();
+}
+
+
+// ====================================
+// 2. MODAL DAN EVENT LISTENER
+// ====================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Inisialisasi tampilan keranjang
+    updateCartDisplay();
+
+    // Event listener untuk semua tombol 'Add to Cart'
+    document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+        button.addEventListener('click', addToCart);
+    });
+
+    // Ambil elemen modal
+    const modal = document.getElementById("cart-modal");
+    const cartBtn = document.getElementById("cart-btn");
+    const closeBtn = document.querySelector(".close-btn");
+
+    // Ketika pengguna mengklik tombol keranjang, buka modal 
+    cartBtn.onclick = function() {
+        modal.style.display = "block";
+    }
+
+    // Ketika pengguna mengklik (x), tutup modal
+    closeBtn.onclick = function() {
+        modal.style.display = "none";
+    }
+
+    // Ketika pengguna mengklik di luar modal, tutup modal
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+
+    // ====================================
+    // 3. NAVIGASI MOBILE
+    // ====================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mainNav = document.getElementById('main-nav');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+        mainNav.classList.toggle('active'); // Toggle class 'active'
+    });
+
+    // Menutup menu mobile saat link diklik
+    mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (mainNav.classList.contains('active')) {
+                mainNav.classList.remove('active');
+            }
+        });
+    });
+});
